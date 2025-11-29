@@ -1,6 +1,17 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:tyro_recipe_app/features/recipes/presentation/bloc/recipe_bloc.dart';
 
-void main() {
+import 'features/recipes/presentation/pages/recipe_list_page.dart';
+import 'injection_container.dart' as di;
+
+void main() async {
+
+
+  WidgetsFlutterBinding.ensureInitialized();
+
+  await di.init();
+
   runApp(const MyApp());
 }
 
@@ -15,23 +26,9 @@ class MyApp extends StatelessWidget {
       theme: ThemeData(
         colorScheme: .fromSeed(seedColor: Colors.deepPurple),
       ),
-      home: const MyHomePage(),
-    );
-  }
-}
-
-class MyHomePage extends StatelessWidget {
-  const MyHomePage({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text("Recipe App"),
-      ),
-      body: const Center(
-        child: Text("Hello World"),
+      home: BlocProvider(
+          create: (context) => di.sl<RecipeBloc>(),
+        child: const RecipeListPage(),
       ),
     );
   }
